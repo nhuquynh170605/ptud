@@ -1,0 +1,22 @@
+# Build outputs
+bin/
+obj/
+out/
+
+# User-specific and IDE files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userprefs
+
+# Sensitive config (do not commit database passwords)
+appsettings.Development.json
+*.local.json
+secrets.json
+
+# Test results & temp
+TestResults/
+*.trx
+.dotnet_cli/
