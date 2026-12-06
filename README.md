@@ -59,6 +59,7 @@ dotnet ef database update --project src/QTKD.Api
 ```
 
 Lệnh trên sẽ tự động tạo database `qtkd_db` (nếu chưa có), tạo 4 bảng (`customers`, `contracts`, `price_lists`, `price_items`) cùng khóa chính/khóa ngoại và dữ liệu mẫu:
+
 - 2 khách hàng (`Công ty TNHH Hoàng Hà`, `Công ty Cổ phần Thành Công`)
 - 1 hợp đồng ở trạng thái `Draft` (`HD-2026-001`)
 - 1 bảng giá (`Bảng giá dịch vụ chuẩn 2026`) với 2 dịch vụ (`SRV-WEB-01`, `SRV-MAINT-01`)
@@ -83,6 +84,6 @@ Mở Swagger UI tại địa chỉ hiển thị trên console (ví dụ `http://
    ```
 3. **Đối chiếu trực tiếp trong PostgreSQL:**
    ```bash
-   psql -h localhost -p 5432 -U postgres -d qtkd_db -c "SELECT \"Id\", \"Name\", \"Status\" FROM customers;"
-   psql -h localhost -p 5432 -U postgres -d qtkd_db -c "SELECT \"Id\", \"ContractNo\", \"CustomerId\", \"Status\" FROM contracts;"
+   PGCLIENTENCODING=UTF8 psql -h localhost -p 5432 -U postgres -d qtkd_db -c "SELECT \"Id\", \"Name\", \"Status\" FROM customers;"
+   PGCLIENTENCODING=UTF8 psql -h localhost -p 5432 -U postgres -d qtkd_db -c "SELECT \"Id\", \"ContractNo\", \"CustomerId\", \"Status\" FROM contracts;"
    ```

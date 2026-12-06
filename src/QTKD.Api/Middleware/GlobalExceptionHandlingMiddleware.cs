@@ -22,11 +22,13 @@ public class GlobalExceptionHandlingMiddleware(
 
     private static Task HandleExceptionAsync(HttpContext context, Exception exception)
     {
-        (int statusCode, string title) = exception switch
+        (int statusCode, string title, string? errorCode) = exception switch
         {
-            NotFoundException => (StatusCodes.Status404NotFound, "Not Found"),
-            ArgumentException => (StatusCodes.Status400BadRequest, "Bad Request"),
-            _ => (StatusCodes.Status500InternalServerError, "Internal Server Error")
+            NotFoundException => (StatusCodes.Status404NotFound, "Not Found", null),
+            ConflictException conflictEx => (StatusCodes.Status409Conflict, "Conflict", conflictEx.ErrorCode),
+            BusinessRuleException ruleEx => (StatusCodes.Status400BadRequest, "Business Rule Violation", ruleEx.ErrorCode),
+            ArgumentException => (StatusCodes.Status400BadRequest, "Bad Request", null),
+            _ => (StatusCodes.Status500InternalServerError, "Internal Server Error", null)
         };
 
         var problemDetails = new ProblemDetails
@@ -38,6 +40,11 @@ public class GlobalExceptionHandlingMiddleware(
                 : exception.Message,
             Instance = context.Request.Path
         };
+
+        if (!string.IsNullOrWhiteSpace(errorCode))
+        {
+            problemDetails.Extensions["errorCode"] = errorCode;
+        }
 
         context.Response.StatusCode = statusCode;
         context.Response.ContentType = "application/problem+json";

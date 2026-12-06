@@ -22,10 +22,12 @@ builder.Services.AddDbContext<QtkdDbContext>(options =>
 // 2. Repositories (Data Access Layer)
 builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
 builder.Services.AddScoped<IContractRepository, ContractRepository>();
+builder.Services.AddScoped<IPriceListRepository, PriceListRepository>();
 
 // 3. Services (Business Logic Layer)
 builder.Services.AddScoped<ICustomerService, CustomerService>();
 builder.Services.AddScoped<IContractService, ContractService>();
+builder.Services.AddScoped<IPriceListService, PriceListService>();
 
 // 4. API Controllers & Swagger
 builder.Services.AddControllers();

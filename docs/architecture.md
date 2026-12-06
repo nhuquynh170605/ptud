@@ -5,10 +5,10 @@ Solution `QTKD.slnx` được tổ chức theo mô hình phân lớp (Layered Ar
 ```mermaid
 flowchart TB
     Client["Client (Swagger / Postman / curl)"] --> MW["GlobalExceptionHandlingMiddleware"]
-    MW --> Controllers["API Layer (Controllers)<br/>CustomersController, ContractsController"]
-    Controllers --> DTOs["DTOs<br/>CustomerResponseDto, ContractResponseDto"]
-    Controllers --> Services["Business Logic Layer (Services)<br/>ICustomerService, IContractService"]
-    Services --> Repositories["Data Access Layer (Repositories)<br/>ICustomerRepository, IContractRepository"]
+    MW --> Controllers["API Layer (Controllers)<br/>CustomersController, ContractsController, PriceListsController"]
+    Controllers --> DTOs["DTOs<br/>Customer, Contract, Pricing DTOs"]
+    Controllers --> Services["Business Logic Layer (Services)<br/>ICustomerService, IContractService, IPriceListService"]
+    Services --> Repositories["Data Access Layer (Repositories)<br/>ICustomerRepository, IContractRepository, IPriceListRepository"]
     Repositories --> DbContext["QtkdDbContext (EF Core + Npgsql)"]
     DbContext --> PostgreSQL[("PostgreSQL (qtkd_db)")]
 ```
@@ -65,7 +65,7 @@ erDiagram
 ## Thành phần chính
 
 - **Controllers (`src/QTKD.Api/Controllers`)**: Tiếp nhận HTTP request, trả về HTTP response với DTO; không truy cập trực tiếp `QtkdDbContext`.
-- **Services (`src/QTKD.Api/Services`)**: Xử lý nghiệp vụ, ánh xạ Entity sang DTO, ném exception chuẩn (`NotFoundException`, v.v.).
+- **Services (`src/QTKD.Api/Services`)**: Xử lý nghiệp vụ, kiểm tra quy tắc (CTR-01, CTR-02, CTR-03, US03), ánh xạ Entity sang DTO, ném exception chuẩn (`NotFoundException`, `BusinessRuleException`, `ConflictException`).
 - **Repositories (`src/QTKD.Api/Repositories`)**: Đóng gói truy vấn EF Core tới PostgreSQL.
 - **Data (`src/QTKD.Api/Data`)**: `QtkdDbContext`, cấu hình quan hệ khóa ngoại, ràng buộc unique và dữ liệu mẫu (`Migrations/`).
 - **Middleware & Exceptions (`src/QTKD.Api/Middleware`, `Exceptions`)**: Bắt lỗi tập trung và trả về chuẩn RFC 7807 `ProblemDetails`.
