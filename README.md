@@ -20,8 +20,12 @@ Dự án thực hành Phase 2 (Tuần 05–07) môn **Phát triển ứng dụng
 │       ├── Program.cs        # DI container & HTTP pipeline
 │       └── appsettings.json  # Cấu hình chung (không chứa mật khẩu DB)
 ├── tests/                    # Thư mục kiểm thử tự động (Tuần 07)
+│   ├── QTKD.UnitTests/       # Unit test quy tắc nghiệp vụ (CTR-01, CTR-02, CTR-03, Customer, Pricing)
+│   └── QTKD.IntegrationTests/# Integration test API + DB (TC01–TC08, luồng demo end-to-end)
 └── docs/                     # Tài liệu thiết kế, kiến trúc và minh chứng
-    └── architecture.md       # Sơ đồ thành phần và ER diagram
+    ├── architecture.md       # Sơ đồ thành phần và ER diagram
+    ├── week6-api-and-rules.md# Tài liệu API & quy tắc nghiệp vụ Tuần 06
+    └── week7-test-report.md  # Báo cáo kiểm thử & bảng TC01–TC08 (Tuần 07)
 ```
 
 ## 2. Yêu cầu môi trường
@@ -87,3 +91,21 @@ Mở Swagger UI tại địa chỉ hiển thị trên console (ví dụ `http://
    PGCLIENTENCODING=UTF8 psql -h localhost -p 5432 -U postgres -d qtkd_db -c "SELECT \"Id\", \"Name\", \"Status\" FROM customers;"
    PGCLIENTENCODING=UTF8 psql -h localhost -p 5432 -U postgres -d qtkd_db -c "SELECT \"Id\", \"ContractNo\", \"CustomerId\", \"Status\" FROM contracts;"
    ```
+
+## 6. Chạy kiểm thử tự động (Tuần 07)
+
+Chạy toàn bộ unit test và integration test (sử dụng database kiểm thử riêng SQLite in-memory, không ảnh hưởng PostgreSQL `qtkd_db`):
+
+```bash
+dotnet test QTKD.slnx
+```
+
+Xuất báo cáo TRX riêng cho từng project:
+
+```bash
+dotnet test tests/QTKD.UnitTests/QTKD.UnitTests.csproj --logger "trx;LogFileName=unit-tests.trx" --results-directory docs/test-results
+dotnet test tests/QTKD.IntegrationTests/QTKD.IntegrationTests.csproj --logger "trx;LogFileName=integration-tests.trx" --results-directory docs/test-results
+```
+
+Chi tiết bảng **TC01–TC08** và kết quả kiểm thử xem tại [docs/week7-test-report.md](docs/week7-test-report.md).
+
